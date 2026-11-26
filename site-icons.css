@@ -4,3 +4,25 @@
 .editorial-site .back-to-top>.site-arrow{width:22px;height:22px}
 .editorial-site a:hover .site-arrow,.editorial-site button:hover .site-arrow{stroke-width:1.8}
 @media(prefers-reduced-motion:no-preference){.editorial-site .site-arrow{transition:stroke-width .18s ease}}
+
+/* Mouse cursors: a clean arrow and a photographic frame with a red focus point. */
+@media (hover: hover) and (pointer: fine) {
+  html body.editorial-site {
+    --mbm-arrow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2234%22%20viewBox%3D%220%200%2028%2034%22%3E%3Cpath%20d%3D%22M3%202%203%2025%209%2019%2014%2031%2018%2029%2013%2017%2022%2017Z%22%20fill%3D%22%23252525%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    --mbm-frame: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2248%22%20viewBox%3D%220%200%2064%2048%22%3E%3Cpath%20d%3D%22M12%208H5v7m47-7h7v7M12%2040H5v-7m47%207h7v-7%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M12%208H5v7m47-7h7v7M12%2040H5v-7m47%207h7v-7%22%20fill%3D%22none%22%20stroke%3D%22%23252525%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%224%22%20fill%3D%22%23e60000%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.65%22%2F%3E%3C%2Fsvg%3E");
+    cursor: var(--mbm-arrow) 3 2, default;
+  }
+  html body.editorial-site :is(a, button, summary, [role="button"]) {
+    cursor: var(--mbm-arrow) 3 2, pointer;
+  }
+  html body.editorial-site :is(button.photo, button.course-photo, button.photo-button, button[data-open-award]),
+  html body.editorial-site :is(button.photo, button.course-photo, button.photo-button, button[data-open-award]) * {
+    cursor: var(--mbm-frame) 32 24, zoom-in;
+  }
+  html body.editorial-site :is(button:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+  html body.editorial-site :is(input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
