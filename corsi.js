@@ -4,7 +4,7 @@ menuToggle.addEventListener('click',()=>setMenu(menuToggle.getAttribute('aria-ex
 const data=JSON.parse(document.getElementById('courseData').textContent),byIndex=new Map(data.map(p=>[p.index,p]));
 const boxes=[...document.querySelectorAll('.course-photo')],sequence=boxes.map(b=>Number(b.dataset.index));
 const dialog=document.getElementById('courseLightbox'),photo=document.getElementById('fullPhoto'),caption=document.getElementById('lightboxCaption'),close=document.querySelector('.close-box');let current=0,lastFocus=null;
-function showPhoto(index){current=index;const p=byIndex.get(index);photo.src=p.src;photo.alt=p.title;caption.textContent=p.title;document.getElementById('lightboxCount').textContent=`${sequence.indexOf(index)+1} / ${sequence.length}`}
+function showPhoto(index){current=index;const p=byIndex.get(index);photo.src=p.src;photo.alt=p.alt||p.title;caption.textContent=p.title;document.getElementById('lightboxCount').textContent=`${sequence.indexOf(index)+1} / ${sequence.length}`}
 boxes.forEach(b=>b.addEventListener('click',()=>{lastFocus=b;showPhoto(Number(b.dataset.index));dialog.hidden=false;document.body.style.overflow='hidden';close.focus()}));
 function closePhoto(){dialog.hidden=true;photo.removeAttribute('src');document.body.style.overflow='';lastFocus?.focus({preventScroll:true})}
 function stepPhoto(delta){const position=sequence.indexOf(current);showPhoto(sequence[(position+delta+sequence.length)%sequence.length])}
