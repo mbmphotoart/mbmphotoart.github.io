@@ -129,3 +129,20 @@
 .editorial-site .recognition-context p,.editorial-site .minimal-request-copy{font-size:20px}
 .editorial-site .recognition-source,.editorial-site .minimal-request .button{font-size:18px}
 }
+
+/* Keep every main category visible on arrival, with no menu overlay. */
+@media(max-width:1366px){
+.editorial-site header .nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.editorial-site header .menu-toggle{display:none!important}
+.editorial-site header .language-switch{order:2;margin-left:auto}
+.editorial-site header .navlinks,.editorial-site header .links,
+.editorial-site header .navlinks.open,.editorial-site header .links.open{
+display:grid!important;position:static!important;inset:auto!important;
+order:3;flex:0 0 100%;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));
+align-items:stretch;gap:0 20px;padding:8px 0 12px;background:#fff;box-shadow:none}
+.editorial-site header nav a{display:flex;align-items:center;min-width:0;min-height:48px;padding:10px 0;font-size:18px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:760px){
+.editorial-site header .navlinks,.editorial-site header .links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.editorial-site header nav a{font-size:17px;min-height:48px}
+}
